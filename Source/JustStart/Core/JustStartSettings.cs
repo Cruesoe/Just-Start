@@ -5,12 +5,10 @@ namespace JustStart
 {
     public class JustStartSettings : ModSettings
     {
-        // Starting site
-
-        /// <summary>defNames of the biomes the site may not be in; empty allows every biome, including ones added later.</summary>
+        /// <summary>Biome defNames; empty allows every biome, including ones added later.</summary>
         public List<string> excludedBiomes = new List<string>();
 
-        /// <summary>When on, biomes with a settle warning are never picked. Off by default.</summary>
+        /// <summary>Biomes with a settle warning are never picked.</summary>
         public bool excludeExtremeBiomes = false;
 
         public bool allowFlat = true;
@@ -22,38 +20,33 @@ namespace JustStart
         public bool requireCoast = false;
         public bool requireRoad = false;
 
-        /// <summary>Minimum outdoor growing period in days (multiples of 5); 0 allows any.</summary>
+        /// <summary>Days, in multiples of 5; 0 allows any.</summary>
         public int minGrowingDays = 0;
 
-        /// <summary>The tile's average temperature (Celsius) must fall within this; the full slider range allows any.</summary>
+        /// <summary>Average tile temperature in Celsius; the full slider range allows any.</summary>
         public FloatRange temperatureRange = new FloatRange(TileSelector.MinTemperature, TileSelector.MaxTemperature);
 
-        /// <summary>Minimum distance in tiles from any hostile settlement; 0 allows any.</summary>
+        /// <summary>Tiles from any hostile settlement; 0 allows any.</summary>
         public int minHostileDistance = 0;
 
-        // Ideoligion
-
-        /// <summary>Ideoligion mode for the player; only used with Ideology active.</summary>
+        /// <summary>Only used with Ideology active.</summary>
         public IdeologyMode defaultIdeologyMode = IdeologyMode.Fixed;
 
-        /// <summary>defNames of normal memes a random ideoligion never gets.</summary>
+        /// <summary>defNames of normal memes.</summary>
         public List<string> excludedMemes = new List<string>();
 
-        // Colonists
-
-        /// <summary>How starting colonists' xenotypes are set; only used with Biotech active.</summary>
+        /// <summary>Only used with Biotech active.</summary>
         public StartingXenotypeMode xenotypeMode = StartingXenotypeMode.Xenotype;
 
-        /// <summary>defName of the xenotype for StartingXenotypeMode.Xenotype, and the fallback for a missing custom xenotype.</summary>
+        /// <summary>Xenotype defName; also the fallback for a missing custom xenotype.</summary>
         public string startingXenotype = "Baseliner";
 
-        /// <summary>File name of the custom xenotype for StartingXenotypeMode.Custom.</summary>
+        /// <summary>File name of the custom xenotype.</summary>
         public string startingCustomXenotype = string.Empty;
 
-        /// <summary>When on, mixed also picks from the player's custom xenotypes.</summary>
         public bool mixedIncludesCustom = false;
 
-        /// <summary>Starting colonists' biological ages fall within this; the full slider range allows any.</summary>
+        /// <summary>Biological ages; the full slider range allows any.</summary>
         public IntRange startingAgeRange = new IntRange(StartingPawnFilters.MinAge, StartingPawnFilters.MaxAge);
 
         public GenderMix genderMix = GenderMix.Any;
@@ -61,10 +54,9 @@ namespace JustStart
         public int minPassions = 0;
         public int minMajorPassions = 0;
 
-        /// <summary>Trait keys ("defName:degree") starting colonists never have.</summary>
+        /// <summary>Trait keys ("defName:degree").</summary>
         public List<string> excludedTraits = new List<string>();
 
-        /// <summary>When on, starting colonists are generated with no disabled work.</summary>
         public bool requireCapableColonists = false;
         public bool requireViolenceCapable = false;
 

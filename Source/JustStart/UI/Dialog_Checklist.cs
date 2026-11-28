@@ -4,7 +4,6 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>A scrolling checklist; ticked (or unticked) entries' keys are kept in the given settings list.</summary>
     public class Dialog_Checklist : Window
     {
         public readonly struct Entry
@@ -78,7 +77,6 @@ namespace JustStart
             for (int i = 0; i < entries.Count; i++)
             {
                 Rect row = new Rect(0f, i * RowHeight, viewRect.width, RowHeight);
-                // Only draw rows in view.
                 if (row.yMax < scroll.y || row.y > scroll.y + outRect.height)
                     continue;
                 DrawRow(row, entries[i], i);

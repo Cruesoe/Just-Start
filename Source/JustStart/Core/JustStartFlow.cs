@@ -6,13 +6,8 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>
-    /// Runs Just Start once world generation finishes: picks the tile, sets up the ideoligion, accepts the scenario's
-    /// starting pawns and starts the game. Any failure explains why and calls onFailure.
-    /// </summary>
     public static class JustStartFlow
     {
-        /// <summary>True while Run is executing.</summary>
         public static bool Running { get; private set; }
 
         public static void Run(Action onFailure)

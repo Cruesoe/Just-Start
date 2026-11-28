@@ -7,10 +7,6 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>
-    /// The Just Start settings page: starting site and ideoligion on the left, colonists on the right. Every option is a
-    /// labelled row with its control in the right part of the column; options that need a DLC or another setting are greyed out.
-    /// </summary>
     public static class SettingsPage
     {
         private const float ColumnGap = 34f;
@@ -162,8 +158,6 @@ namespace JustStart
             return height;
         }
 
-        // Rows
-
         private static void Heading(Listing_Standard listing, string label)
         {
             if (listing.CurHeight > 0f)
@@ -267,8 +261,6 @@ namespace JustStart
             Widgets.IntRange(control, AgeSliderId, ref range, StartingPawnFilters.MinAge, StartingPawnFilters.MaxAge);
             Settings.startingAgeRange = range;
         }
-
-        // Menus and dialogs
 
         private static void OpenIdeologyModeMenu()
         {
@@ -391,7 +383,6 @@ namespace JustStart
         private static string GenderLabel(GenderMix mix) =>
             Cached(genderLabels, mix, m => ("JustStart_Gender" + m).Translate().Resolve());
 
-        // Every loaded biome the game warns about when settling there, including other mods' biomes.
         private static string ExtremeBiomeTooltip =>
             extremeBiomeTooltip ??= "JustStart_SettingsExcludeExtremeTooltip".Translate(
                 DefDatabase<BiomeDef>.AllDefs.Where(TileSelector.IsExtreme).Select(b => b.LabelCap.Resolve()).ToLineList("  - ")).Resolve();

@@ -6,10 +6,7 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>
-    /// Adds a "Just Start" button to the left of Page_CreateWorldParams's own "Generate" button. It runs the same world
-    /// generation as Generate (CanDoNext), then the Page_SelectStartingSite patches run JustStartFlow instead of showing that page.
-    /// </summary>
+    /// <summary>Adds a "Just Start" button beside Generate: it runs the same world generation, then the Page_SelectStartingSite patches run JustStartFlow instead of showing that page.</summary>
     [HarmonyPatch(typeof(Page_CreateWorldParams), "DoWindowContents")]
     public static class Patch_Page_CreateWorldParams_DoWindowContents
     {
@@ -21,7 +18,6 @@ namespace JustStart
         {
             Vector2 bottomButSize = BottomButSizeRef();
             float generateButtonY = rect.y + rect.height - Page.BottomButHeight;
-            // Keep both start actions in the bottom row, separated by the standard 17f gap.
             Rect buttonRect = new Rect(rect.xMax - 2f * bottomButSize.x - 17f, generateButtonY, bottomButSize.x, bottomButSize.y);
 
             if (Widgets.ButtonText(buttonRect, "JustStart_ButtonJustStart".Translate()))

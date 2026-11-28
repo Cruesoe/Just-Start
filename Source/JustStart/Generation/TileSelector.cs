@@ -5,11 +5,7 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>
-    /// Picks the starting tile the way vanilla's "Select random site" button does (TileFinder.RandomStartingTile): weighted by
-    /// the biome's settlementSelectionWeight and the player faction's temperature curve, skipping biomes vanilla never picks at
-    /// random. The starting site settings filter the candidates.
-    /// </summary>
+    /// <summary>Picks the starting tile as vanilla's "Select random site" does (TileFinder.RandomStartingTile), filtered by the starting site settings.</summary>
     public static class TileSelector
     {
         public const int MaxGrowingDays = 60;
@@ -84,13 +80,9 @@ namespace JustStart
             return false;
         }
 
-        /// <summary>
-        /// Biomes a random starting site can be in: world generation places them (WorldGenStep_Terrain needs generatesNaturally),
-        /// and vanilla's "Select random site" allows them.
-        /// </summary>
+        /// <summary>Biomes world generation places and vanilla's "Select random site" allows.</summary>
         public static bool CanStartIn(BiomeDef biome) => biome.generatesNaturally && biome.canBuildBase && biome.implemented && biome.canAutoChoose;
 
-        /// <summary>The unticked biomes that are still loaded.</summary>
         private static HashSet<BiomeDef> ExcludedBiomes(JustStartSettings settings)
         {
             var result = new HashSet<BiomeDef>();
@@ -102,10 +94,8 @@ namespace JustStart
             return result;
         }
 
-        /// <summary>False for the full slider range, which allows any temperature.</summary>
         public static bool LimitsTemperature(FloatRange range) => range.min > MinTemperature || range.max < MaxTemperature;
 
-        /// <summary>Biomes the game warns about when settling there (BiomeDef.settleWarning).</summary>
         public static bool IsExtreme(BiomeDef biome) => !biome.settleWarning.NullOrEmpty();
 
         private static bool PassesQuickFilters(Tile data, BiomeDef biome, JustStartSettings settings)
@@ -154,7 +144,7 @@ namespace JustStart
             }
         }
 
-        /// <summary>Days a year whose average temperature suits outdoor growing, as the world tab's growing period counts them.</summary>
+        /// <summary>Days a year warm enough for outdoor growing, counted as the world tab's growing period does.</summary>
         private static int GrowingDays(PlanetTile tile) =>
             GenTemperature.TwelfthsInAverageTemperatureRange(tile, MinGrowingTemperature, MaxGrowingTemperature).Count * DaysPerTwelfth;
 

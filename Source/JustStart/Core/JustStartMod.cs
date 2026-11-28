@@ -4,7 +4,6 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>Mod entry point: Harmony init + settings window.</summary>
     public class JustStartMod : Mod
     {
         public static JustStartMod Instance = null!;

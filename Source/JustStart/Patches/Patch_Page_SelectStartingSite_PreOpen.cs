@@ -4,11 +4,7 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>
-    /// World generation's completion callback adds Page_SelectStartingSite and then closes the world settings page,
-    /// so the flow can't run inside PreOpen. PreOpen is skipped (so the world map is never shown) and the flow runs
-    /// on the page's first GUI frame instead.
-    /// </summary>
+    /// <summary>World generation closes the world settings page after adding this one, so PreOpen is skipped (hiding the world map) and the flow runs on the first GUI frame.</summary>
     [HarmonyPatch(typeof(Page_SelectStartingSite), "PreOpen")]
     public static class Patch_Page_SelectStartingSite_PreOpen
     {
