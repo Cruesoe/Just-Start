@@ -6,14 +6,9 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>
-    /// The starting xenotype setting: one xenotype or custom xenotype for every colonist, a random one each (mixed), or the
-    /// scenario's own. Needs Biotech.
-    /// </summary>
     [StaticConstructorOnStartup]
     public static class StartingXenotype
     {
-        /// <summary>One choice: a xenotype def, or a custom xenotype from the xenotype editor.</summary>
         private readonly struct Choice
         {
             public readonly XenotypeDef? Def;
@@ -27,10 +22,9 @@ namespace JustStart
         private static List<CustomXenotype>? customXenotypes;
         // The language the caches above were built under; a language change reloads every Def and texture.
         private static LoadedLanguage? cacheLanguage;
-        // Built on the main thread when Just Start is clicked; world generation (which may generate the pawns) runs asynchronously.
-        // Empty leaves the scenario's xenotypes alone.
+        // Built on the main thread when Just Start is clicked, as world generation runs asynchronously; empty leaves the scenario's xenotypes alone.
         private static List<Choice> runChoices = new List<Choice>();
-        // Custom xenotypes given to colonists this run, added to the new game's custom xenotype database before it starts.
+        // Custom xenotypes given out this run, added to the new game's custom xenotype database before it starts.
         private static readonly HashSet<CustomXenotype> appliedCustom = new HashSet<CustomXenotype>();
 
         private static JustStartSettings Settings => JustStartMod.Settings;
@@ -81,11 +75,11 @@ namespace JustStart
             }
         }
 
-        /// <summary>Every loaded xenotype, in the order the vanilla character editor lists them.</summary>
+        /// <summary>In the order the vanilla character editor lists them.</summary>
         public static IEnumerable<XenotypeDef> AllXenotypes =>
             DefDatabase<XenotypeDef>.AllDefs.OrderBy(x => -x.displayPriority);
 
-        /// <summary>The player's saved custom xenotypes, newest first; loaded on first use, and never without Biotech.</summary>
+        /// <summary>Newest first; loaded on first use, and never without Biotech.</summary>
         private static List<CustomXenotype> CustomXenotypes
         {
             get
@@ -111,11 +105,11 @@ namespace JustStart
         private static CustomXenotype? SelectedCustom =>
             Settings.startingCustomXenotype.NullOrEmpty() ? null : CustomXenotypes.FirstOrDefault(x => x.fileName == Settings.startingCustomXenotype);
 
-        /// <summary>The chosen xenotype def, or Baseliner if the saved one is no longer loaded; null without Biotech.</summary>
+        /// <summary>Baseliner if the saved def is no longer loaded; null without Biotech.</summary>
         private static XenotypeDef? SelectedDef =>
             DefDatabase<XenotypeDef>.GetNamedSilentFail(Settings.startingXenotype) ?? XenotypeDefOf.Baseliner;
 
-        /// <summary>The fixed choice; a custom xenotype whose file is gone falls back to the def setting.</summary>
+        /// <summary>A custom xenotype whose file is gone falls back to the def setting.</summary>
         private static Choice? Selected
         {
             get
@@ -140,7 +134,6 @@ namespace JustStart
             }
         }
 
-        /// <summary>Reloads custom xenotypes and fixes the choices for the Just Start run about to begin.</summary>
         public static void PrepareRun()
         {
             runChoices = new List<Choice>();
@@ -159,7 +152,6 @@ namespace JustStart
                 runChoices.Add(selected);
         }
 
-        /// <summary>Whether the choice's genes disable work that Capable of all work or Capable of violence requires.</summary>
         private static bool DisablesRequiredWork(Choice choice)
         {
             List<GeneDef>? genes = choice.Custom != null ? choice.Custom.genes : choice.Def?.genes;
@@ -171,7 +163,6 @@ namespace JustStart
             return Settings.requireCapableColonists ? tags != WorkTags.None : (tags & WorkTags.Violent) != 0;
         }
 
-        /// <summary>Forces the next starting colonist's xenotype from the choices fixed by PrepareRun.</summary>
         public static void ApplyTo(ref PawnGenerationRequest request)
         {
             if (runChoices.Count == 0)
@@ -185,10 +176,7 @@ namespace JustStart
                 appliedCustom.Add(choice.Custom);
         }
 
-        /// <summary>
-        /// Adds the custom xenotypes given this run to the game's database, as vanilla does for the starting-pawn page's
-        /// choices; without it the colonists count as baseliners.
-        /// </summary>
+        /// <summary>Adds this run's custom xenotypes to the game's database, as vanilla's starting-pawn page does; without it the colonists count as baseliners.</summary>
         public static void RegisterAppliedCustomXenotypes()
         {
             if (!ModsConfig.BiotechActive)
@@ -281,7 +269,6 @@ namespace JustStart
             Find.WindowStack.Add(new FloatMenu(options));
         }
 
-        /// <summary>A button showing the current choice's icon to the left of its name.</summary>
         public static bool DrawButton(Rect rect, bool active)
         {
             RefreshButtonCache();

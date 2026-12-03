@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
@@ -5,11 +6,7 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>
-    /// Picks the starting tile the way vanilla's "Select random site" button does (TileFinder.RandomStartingTile): weighted by
-    /// the biome's settlementSelectionWeight and the player faction's temperature curve, skipping biomes vanilla never picks at
-    /// random. The starting site settings filter the candidates.
-    /// </summary>
+    /// <summary>Picks the starting tile as vanilla's "Select random site" does (TileFinder.RandomStartingTile), filtered by the starting site settings.</summary>
     public static class TileSelector
     {
         public const int MaxGrowingDays = 60;
@@ -26,13 +23,17 @@ namespace JustStart
         private const float MinGrowingTemperature = 6f;
         private const float MaxGrowingTemperature = 42f;
 
-        public static bool TryFindTile(out PlanetTile chosen)
+        /// <param name="useWantedLandmarks">False ignores the wanted landmarks, for starting anyway when no site has one.</param>
+        public static TileSearch FindTile(bool useWantedLandmarks)
         {
+            var search = new TileSearch();
             JustStartSettings settings = JustStartMod.Settings;
             WorldGrid grid = Find.WorldGrid;
             PlanetLayer surface = grid.Surface;
             SimpleCurve? temperatureCurve = Faction.OfPlayer.def.minSettlementTemperatureChanceCurve;
             HashSet<BiomeDef> excludedBiomes = ExcludedBiomes(settings);
+            HashSet<LandmarkDef> avoidedLandmarks = Landmarks(settings.avoidedLandmarks);
+            HashSet<LandmarkDef> wantedLandmarks = useWantedLandmarks ? Landmarks(settings.wantedLandmarks) : new HashSet<LandmarkDef>();
 
             var tiles = new List<PlanetTile>();
             var weights = new List<float>();
@@ -44,16 +45,20 @@ namespace JustStart
                 BiomeDef biome = data.PrimaryBiome;
                 if (!CanStartIn(biome) || data.hilliness == Hilliness.Impassable)
                     continue;
-                if (excludedBiomes.Contains(biome))
-                    continue;
-                if (!PassesQuickFilters(data, biome, settings))
-                    continue;
 
                 float weight = biome.settlementSelectionWeight;
                 if (temperatureCurve != null)
                     weight *= temperatureCurve.Evaluate(GenTemperature.MinTemperatureAtTile(tile));
                 if (weight <= 0f)
                     continue;
+
+                SiteFilter? failed = excludedBiomes.Contains(biome) ? SiteFilter.Biome
+                    : QuickFilterFailed(data, biome, settings, avoidedLandmarks, wantedLandmarks);
+                if (failed != null)
+                {
+                    search.RuledOut[(int)failed.Value]++;
+                    continue;
+                }
 
                 tiles.Add(tile);
                 weights.Add(weight);
@@ -67,10 +72,15 @@ namespace JustStart
             {
                 int index = WeightedIndex(weights, total);
                 PlanetTile tile = tiles[index];
-                if (TileFinder.IsValidTileForNewSettlement(tile) && PassesSlowFilters(tile, settings, hostileSettlements))
+                if (TileFinder.IsValidTileForNewSettlement(tile))
                 {
-                    chosen = tile;
-                    return true;
+                    SiteFilter? failed = SlowFilterFailed(tile, settings, hostileSettlements);
+                    if (failed == null)
+                    {
+                        search.Tile = tile;
+                        return search;
+                    }
+                    search.RuledOut[(int)failed.Value]++;
                 }
                 total -= weights[index];
                 int last = tiles.Count - 1;
@@ -80,17 +90,12 @@ namespace JustStart
                 weights.RemoveAt(last);
             }
 
-            chosen = PlanetTile.Invalid;
-            return false;
+            return search;
         }
 
-        /// <summary>
-        /// Biomes a random starting site can be in: world generation places them (WorldGenStep_Terrain needs generatesNaturally),
-        /// and vanilla's "Select random site" allows them.
-        /// </summary>
+        /// <summary>Biomes world generation places and vanilla's "Select random site" allows.</summary>
         public static bool CanStartIn(BiomeDef biome) => biome.generatesNaturally && biome.canBuildBase && biome.implemented && biome.canAutoChoose;
 
-        /// <summary>The unticked biomes that are still loaded.</summary>
         private static HashSet<BiomeDef> ExcludedBiomes(JustStartSettings settings)
         {
             var result = new HashSet<BiomeDef>();
@@ -102,39 +107,62 @@ namespace JustStart
             return result;
         }
 
-        /// <summary>False for the full slider range, which allows any temperature.</summary>
-        public static bool LimitsTemperature(FloatRange range) => range.min > MinTemperature || range.max < MaxTemperature;
+        /// <summary>Landmarks world generation can place.</summary>
+        public static bool CanAppear(LandmarkDef landmark) => landmark.commonality > 0f && landmark.EverValid();
 
-        /// <summary>Biomes the game warns about when settling there (BiomeDef.settleWarning).</summary>
-        public static bool IsExtreme(BiomeDef biome) => !biome.settleWarning.NullOrEmpty();
-
-        private static bool PassesQuickFilters(Tile data, BiomeDef biome, JustStartSettings settings)
+        private static HashSet<LandmarkDef> Landmarks(List<string> names)
         {
-            if (settings.excludeExtremeBiomes && IsExtreme(biome))
-                return false;
-            if (!HillinessAllowed(data.hilliness, settings))
-                return false;
-            if (LimitsTemperature(settings.temperatureRange) && !settings.temperatureRange.Includes(data.temperature))
-                return false;
-            if (settings.requireRiver && (data as SurfaceTile)?.Rivers.NullOrEmpty() != false)
-                return false;
-            if (settings.requireRoad && (data as SurfaceTile)?.Roads.NullOrEmpty() != false)
-                return false;
-            return true;
+            var result = new HashSet<LandmarkDef>();
+            if (!ModsConfig.OdysseyActive)
+                return result;
+            foreach (string name in names)
+            {
+                if (DefDatabase<LandmarkDef>.GetNamedSilentFail(name) is LandmarkDef landmark)
+                    result.Add(landmark);
+            }
+            return result;
         }
 
-        private static bool PassesSlowFilters(PlanetTile tile, JustStartSettings settings, List<PlanetTile> hostileSettlements)
+        public static bool LimitsTemperature(FloatRange range) => range.min > MinTemperature || range.max < MaxTemperature;
+
+        public static bool IsExtreme(BiomeDef biome) => !biome.settleWarning.NullOrEmpty();
+
+        private static SiteFilter? QuickFilterFailed(Tile data, BiomeDef biome, JustStartSettings settings,
+            HashSet<LandmarkDef> avoidedLandmarks, HashSet<LandmarkDef> wantedLandmarks)
+        {
+            if (settings.excludeExtremeBiomes && IsExtreme(biome))
+                return SiteFilter.ExtremeBiome;
+            if (!HillinessAllowed(data.hilliness, settings))
+                return SiteFilter.Terrain;
+            if (LimitsTemperature(settings.temperatureRange) && !settings.temperatureRange.Includes(data.temperature))
+                return SiteFilter.Temperature;
+            if (settings.requireRiver && (data as SurfaceTile)?.Rivers.NullOrEmpty() != false)
+                return SiteFilter.River;
+            if (settings.requireRoad && (data as SurfaceTile)?.Roads.NullOrEmpty() != false)
+                return SiteFilter.Road;
+            if (avoidedLandmarks.Count > 0 || wantedLandmarks.Count > 0)
+            {
+                LandmarkDef? landmark = data.Landmark?.def;
+                if (landmark != null && avoidedLandmarks.Contains(landmark))
+                    return SiteFilter.AvoidedLandmark;
+                if (wantedLandmarks.Count > 0 && (landmark == null || !wantedLandmarks.Contains(landmark)))
+                    return SiteFilter.WantedLandmark;
+            }
+            return null;
+        }
+
+        private static SiteFilter? SlowFilterFailed(PlanetTile tile, JustStartSettings settings, List<PlanetTile> hostileSettlements)
         {
             if (settings.requireCoast && Find.World.CoastDirectionAt(tile) == Rot4.Invalid)
-                return false;
+                return SiteFilter.Coast;
             if (settings.minGrowingDays > 0 && GrowingDays(tile) < settings.minGrowingDays)
-                return false;
+                return SiteFilter.GrowingPeriod;
             foreach (PlanetTile settlement in hostileSettlements)
             {
                 if (Find.WorldGrid.ApproxDistanceInTiles(tile, settlement) < settings.minHostileDistance)
-                    return false;
+                    return SiteFilter.HostileSettlements;
             }
-            return true;
+            return null;
         }
 
         private static bool HillinessAllowed(Hilliness hilliness, JustStartSettings settings)
@@ -154,7 +182,7 @@ namespace JustStart
             }
         }
 
-        /// <summary>Days a year whose average temperature suits outdoor growing, as the world tab's growing period counts them.</summary>
+        /// <summary>Days a year warm enough for outdoor growing, counted as the world tab's growing period does.</summary>
         private static int GrowingDays(PlanetTile tile) =>
             GenTemperature.TwelfthsInAverageTemperatureRange(tile, MinGrowingTemperature, MaxGrowingTemperature).Count * DaysPerTwelfth;
 
