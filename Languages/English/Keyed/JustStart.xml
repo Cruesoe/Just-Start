@@ -9,6 +9,7 @@
 
   <JustStart_RequiresIdeology>Requires the Ideology DLC.</JustStart_RequiresIdeology>
   <JustStart_RequiresBiotech>Requires the Biotech DLC.</JustStart_RequiresBiotech>
+  <JustStart_RequiresOdyssey>Requires the Odyssey DLC.</JustStart_RequiresOdyssey>
 
   <JustStart_ValueAny>Any</JustStart_ValueAny>
   <JustStart_ValueNone>None</JustStart_ValueNone>
@@ -18,6 +19,7 @@
   <JustStart_ValueExcluded>{0} excluded</JustStart_ValueExcluded>
   <JustStart_ValueMemes>{0} excluded</JustStart_ValueMemes>
   <JustStart_ValueTraits>{0} excluded</JustStart_ValueTraits>
+  <JustStart_ValueLandmarks>{0} avoided, {1} wanted</JustStart_ValueLandmarks>
 
   <JustStart_ChecklistClear>Clear all</JustStart_ChecklistClear>
   <JustStart_ChecklistTickAll>Tick all</JustStart_ChecklistTickAll>
@@ -42,6 +44,17 @@
   <JustStart_SettingsFeatureRiver>River</JustStart_SettingsFeatureRiver>
   <JustStart_SettingsFeatureCoast>Coast</JustStart_SettingsFeatureCoast>
   <JustStart_SettingsFeatureRoad>Road</JustStart_SettingsFeatureRoad>
+  <JustStart_SettingsLandmarksLabel>Landmarks</JustStart_SettingsLandmarksLabel>
+  <JustStart_SettingsLandmarksTooltip>Landmarks the site must avoid, or must have one of. Click a landmark to cycle it between allowed, avoid and want. If no site has a wanted landmark, Just Start asks whether to start without one. Landmarks added by other mods appear automatically.</JustStart_SettingsLandmarksTooltip>
+  <JustStart_LandmarksDescription>Click a landmark to cycle it between allowed, avoid and want. The site never has an avoided landmark, and has one of the wanted landmarks if any site does.</JustStart_LandmarksDescription>
+  <JustStart_LandmarkAllowed>Allowed</JustStart_LandmarkAllowed>
+  <JustStart_LandmarkAvoid>Avoid</JustStart_LandmarkAvoid>
+  <JustStart_LandmarkWant>Want</JustStart_LandmarkWant>
+  <JustStart_LandmarkCategoryLake>Lakes</JustStart_LandmarkCategoryLake>
+  <JustStart_LandmarkCategoryCoastal>Coastal</JustStart_LandmarkCategoryCoastal>
+  <JustStart_LandmarkCategoryMountain>Mountains</JustStart_LandmarkCategoryMountain>
+  <JustStart_LandmarkCategoryStructure>Structures</JustStart_LandmarkCategoryStructure>
+  <JustStart_LandmarkCategoryOther>Other</JustStart_LandmarkCategoryOther>
 
   <JustStart_SettingsGrowingLabel>Growing period</JustStart_SettingsGrowingLabel>
   <JustStart_SettingsGrowingTooltip>The shortest outdoor growing period the starting site may have, as shown on the world map's terrain tab. A year is 60 days.</JustStart_SettingsGrowingTooltip>
@@ -106,4 +119,13 @@
   <JustStart_ErrorNoValidTile>No starting site on this world matches the Just Start starting site settings.</JustStart_ErrorNoValidTile>
   <JustStart_ErrorNoStartingPawns>This scenario produced no starting colonists.</JustStart_ErrorNoStartingPawns>
   <JustStart_ErrorAdjustWorld>The game has not been started. Adjust the world or Just Start settings and try again.</JustStart_ErrorAdjustWorld>
+  <JustStart_ErrorRuledOutBy>Sites ruled out by each setting:</JustStart_ErrorRuledOutBy>
+  <JustStart_ErrorRuledOutLine>{0}: {1}</JustStart_ErrorRuledOutLine>
+  <JustStart_ErrorNoSettleableTile>This world has no site a colony can be started on.</JustStart_ErrorNoSettleableTile>
+  <JustStart_FilterAvoidedLandmarks>Avoided landmarks</JustStart_FilterAvoidedLandmarks>
+  <JustStart_FilterWantedLandmarks>Wanted landmarks</JustStart_FilterWantedLandmarks>
+  <JustStart_WantedLandmarkNotFound>No starting site matching your settings has any of the wanted landmarks: {0}.\n\nStart anyway on a site without them, or go back?</JustStart_WantedLandmarkNotFound>
+  <JustStart_StartAnyway>Start anyway</JustStart_StartAnyway>
+  <JustStart_GoBack>Go back</JustStart_GoBack>
+  <JustStart_AndMore>{0} and {1} more</JustStart_AndMore>
 </LanguageData>

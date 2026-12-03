@@ -29,6 +29,12 @@ namespace JustStart
         /// <summary>Tiles from any hostile settlement; 0 allows any.</summary>
         public int minHostileDistance = 0;
 
+        /// <summary>Landmark defNames the site never has. Only used with Odyssey active.</summary>
+        public List<string> avoidedLandmarks = new List<string>();
+
+        /// <summary>Landmark defNames the site has one of; empty wants none. Only used with Odyssey active.</summary>
+        public List<string> wantedLandmarks = new List<string>();
+
         /// <summary>Only used with Ideology active.</summary>
         public IdeologyMode defaultIdeologyMode = IdeologyMode.Fixed;
 
@@ -79,6 +85,8 @@ namespace JustStart
             minGrowingDays = defaults.minGrowingDays;
             temperatureRange = defaults.temperatureRange;
             minHostileDistance = defaults.minHostileDistance;
+            avoidedLandmarks = defaults.avoidedLandmarks;
+            wantedLandmarks = defaults.wantedLandmarks;
             defaultIdeologyMode = defaults.defaultIdeologyMode;
             excludedMemes = defaults.excludedMemes;
             xenotypeMode = defaults.xenotypeMode;
@@ -111,6 +119,8 @@ namespace JustStart
             Scribe_Values.Look(ref minGrowingDays, "minGrowingDays", 0);
             Scribe_Values.Look(ref temperatureRange, "temperatureRange", new FloatRange(TileSelector.MinTemperature, TileSelector.MaxTemperature));
             Scribe_Values.Look(ref minHostileDistance, "minHostileDistance", 0);
+            Scribe_Collections.Look(ref avoidedLandmarks, "avoidedLandmarks", LookMode.Value);
+            Scribe_Collections.Look(ref wantedLandmarks, "wantedLandmarks", LookMode.Value);
             Scribe_Values.Look(ref defaultIdeologyMode, "defaultIdeologyMode", IdeologyMode.Fixed);
             Scribe_Collections.Look(ref excludedMemes, "excludedMemes", LookMode.Value);
             Scribe_Values.Look(ref xenotypeMode, "xenotypeMode", StartingXenotypeMode.Xenotype);
@@ -131,6 +141,8 @@ namespace JustStart
             if (Scribe.mode != LoadSaveMode.Saving)
             {
                 excludedBiomes ??= new List<string>();
+                avoidedLandmarks ??= new List<string>();
+                wantedLandmarks ??= new List<string>();
                 excludedMemes ??= new List<string>();
                 excludedTraits ??= new List<string>();
             }

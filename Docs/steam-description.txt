@@ -24,6 +24,7 @@ Right-click the Just Start button, or use the mod settings menu. Every filter is
 [*][b]Exclude extreme biomes[/b]: never start in a biome the game warns you about when settling, such as ice sheet or extreme desert. The tooltip lists every biome this covers, including those from other mods.
 [*][b]Allowed terrain[/b]: flat, small hills, large hills and mountainous.
 [*][b]Required features[/b]: a river, a coast or a road.
+[*][b]Landmarks[/b] (Odyssey): landmarks the site must avoid, or one of which it should have. If no site has a wanted landmark, Just Start asks whether to start without one.
 [*][b]Growing period[/b]: the shortest outdoor growing period the site may have.
 [*][b]Average temperature[/b]: the range the site's average yearly temperature must fall in.
 [*][b]Hostile settlements[/b]: how far the site must be from any hostile faction's settlement.

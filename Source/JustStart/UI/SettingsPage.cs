@@ -70,6 +70,10 @@ namespace JustStart
                 "JustStart_SettingsFeatureRiver", ref Settings.requireRiver,
                 "JustStart_SettingsFeatureCoast", ref Settings.requireCoast,
                 "JustStart_SettingsFeatureRoad", ref Settings.requireRoad);
+            bool odyssey = ModsConfig.OdysseyActive;
+            if (ButtonRow(listing, "JustStart_SettingsLandmarksLabel", LandmarkCount(Settings.avoidedLandmarks.Count, Settings.wantedLandmarks.Count),
+                odyssey ? "JustStart_SettingsLandmarksTooltip" : "JustStart_RequiresOdyssey", odyssey))
+                Find.WindowStack.Add(new Dialog_Landmarks(Settings));
 
             listing.Gap(GroupGap);
             Settings.minGrowingDays = SteppedSlider(listing, "JustStart_SettingsGrowingLabel", "JustStart_SettingsGrowingTooltip",
@@ -355,6 +359,7 @@ namespace JustStart
         private static readonly Dictionary<int, string> biomeCounts = new Dictionary<int, string>();
         private static readonly Dictionary<int, string> memeCounts = new Dictionary<int, string>();
         private static readonly Dictionary<int, string> traitCounts = new Dictionary<int, string>();
+        private static readonly Dictionary<(int, int), string> landmarkCounts = new Dictionary<(int, int), string>();
         private static readonly Dictionary<IdeologyMode, string> modeLabels = new Dictionary<IdeologyMode, string>();
         private static readonly Dictionary<GenderMix, string> genderLabels = new Dictionary<GenderMix, string>();
         private static string? extremeBiomeTooltip;
@@ -376,6 +381,9 @@ namespace JustStart
 
         private static string TraitCount(int count) =>
             Cached(traitCounts, count, c => c == 0 ? Tr("JustStart_ValueNone") : "JustStart_ValueTraits".Translate(c).Resolve());
+
+        private static string LandmarkCount(int avoided, int wanted) =>
+            Cached(landmarkCounts, (avoided, wanted), c => c.Item1 + c.Item2 == 0 ? Tr("JustStart_ValueNone") : "JustStart_ValueLandmarks".Translate(c.Item1, c.Item2).Resolve());
 
         private static string ModeLabel(IdeologyMode mode) =>
             Cached(modeLabels, mode, m => ("JustStart_IdeologyMode" + m).Translate().Resolve());
@@ -418,6 +426,7 @@ namespace JustStart
             biomeCounts.Clear();
             memeCounts.Clear();
             traitCounts.Clear();
+            landmarkCounts.Clear();
             modeLabels.Clear();
             genderLabels.Clear();
             extremeBiomeTooltip = null;
