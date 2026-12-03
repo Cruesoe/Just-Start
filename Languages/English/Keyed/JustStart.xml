@@ -2,6 +2,7 @@
 <LanguageData>
   <JustStart_ButtonJustStart>Just Start</JustStart_ButtonJustStart>
   <JustStart_ButtonJustStartTooltip>Generate the world, then skip straight to playing: pick a random starting site, set up the ideoligion and accept the scenario's colonists, following the Just Start settings, with no further setup screens.\n\nRight-click for Just Start settings.</JustStart_ButtonJustStartTooltip>
+  <JustStart_ButtonJustStartWaitForPreview>Wait for the planet preview to finish generating.</JustStart_ButtonJustStartWaitForPreview>
 
   <JustStart_SettingsSectionSite>Starting site</JustStart_SettingsSectionSite>
   <JustStart_SettingsSectionIdeoligion>Ideoligion</JustStart_SettingsSectionIdeoligion>

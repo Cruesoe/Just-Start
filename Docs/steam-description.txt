@@ -5,7 +5,7 @@ You configure the game. Just Start deals you the hand.
 One of the hardest things in RimWorld is actually getting started. I spend ages picking the perfect colonists and agonizing over which tile to settle, so long that I barely get around to playing. Maybe you do too. Just Start fixes that. Set up your game the way you like (scenario, storyteller, difficulty, world settings), then press one button. You get a random starting site, a random ideoligion and whoever the game gives you as colonists, and you're straight into the game.
 
 [h2]Features[/h2]
-Instead of Generate, click [b]Just Start[/b], which sits just to its left.
+Instead of Generate, click [b]Just Start[/b], which sits just to its left (or just below it, with Worldbuilder's planet editor).
 [list]
 [*]Generates your world as usual.
 [*]Picks a random starting site, weighted by biome like the "Select random site" button.
@@ -50,3 +50,6 @@ Colonist filters apply to adult colonists. Children, babies and mutants a scenar
 
 [h2]Compatibility[/h2]
 Safe to add to an existing save. Just Start affects starting a new game.
+[list]
+[*][b]Worldbuilder[/b]: Just Start sits under Generate in the planet editor. On 1.7 it waits until the planet preview has finished generating.
+[/list]
