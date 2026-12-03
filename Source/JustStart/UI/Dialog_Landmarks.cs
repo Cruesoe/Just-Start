@@ -80,7 +80,7 @@ namespace JustStart
         {
             if (category.NullOrEmpty())
                 return OtherLabel;
-            return CategoryKeys.TryGetValue(category, out string key) ? key.Translate().Resolve() : category.CapitalizeFirst();
+            return CategoryKeys.TryGetValue(category, out string? key) && key != null ? key.Translate().Resolve() : category.CapitalizeFirst();
         }
 
         private static readonly Dictionary<string, string> CategoryKeys = new Dictionary<string, string>
