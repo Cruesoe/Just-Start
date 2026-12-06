@@ -11,3 +11,7 @@ colonists the xenotype of your choice (or a random mix) when Biotech is active. 
 starting site (biomes, terrain, rivers, coast, roads, landmarks, growing period, temperature, distance from enemies), the
 ideoligion's memes, and the colonists (age, gender, passions, traits, capability, addictions, pregnancy and
 relationships).
+
+## Discord
+
+Questions, bug reports and suggestions are welcome on [Discord](https://discord.gg/3Sfwq5C7np).
