@@ -53,3 +53,6 @@ Safe to add to an existing save. Just Start affects starting a new game.
 [list]
 [*][b]Worldbuilder[/b]: Just Start sits under Generate in the planet editor. On 1.7 it waits until the planet preview has finished generating.
 [/list]
+
+[h2]Discord[/h2]
+Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
