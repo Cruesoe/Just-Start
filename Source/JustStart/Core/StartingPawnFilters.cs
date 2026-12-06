@@ -5,7 +5,6 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>The colonist settings other than xenotype, applied to adult humanlike starting colonists.</summary>
     public static class StartingPawnFilters
     {
         public const int MinAge = 14;
@@ -22,7 +21,6 @@ namespace JustStart
         // Samples drawn from the race's age curve before falling back to a uniform age in the range.
         private const int AgeCurveSamples = 500;
 
-        /// <summary>The settings for one Just Start run, fixed when the button is clicked.</summary>
         private sealed class RunSettings
         {
             public IntRange? AgeRange;
@@ -39,7 +37,7 @@ namespace JustStart
             public bool NeedsValidator => RequireCapable || RequireViolence || MinPassions > 0 || MinMajorPassions > 0 || ExcludedTraits.Count > 0;
         }
 
-        // World generation (which may generate the pawns) runs asynchronously, so the settings are copied on the main thread.
+        // Copied on the main thread, as world generation (which may generate the pawns) runs asynchronously.
         private static RunSettings run = new RunSettings();
 
         public static void PrepareRun()
@@ -69,10 +67,7 @@ namespace JustStart
             return new IntRange(min, max);
         }
 
-        /// <summary>
-        /// The overlap with every age filter the scenario has (ScenPart_PawnFilter_Age), which rejects starting colonists
-        /// outside its range; null leaves age to the scenario when they don't overlap.
-        /// </summary>
+        /// <summary>The overlap with the scenario's age filters; null when they don't overlap, leaving age to the scenario.</summary>
         private static IntRange? WithinScenarioAges(IntRange range)
         {
             int min = range.min, max = range.max;
@@ -157,7 +152,6 @@ namespace JustStart
             return true;
         }
 
-        /// <summary>No disabled work tags or work types from backstories, traits, genes, health or titles.</summary>
         private static bool IsFullyCapable(Pawn pawn) =>
             pawn.CombinedDisabledWorkTags == WorkTags.None && pawn.GetDisabledWorkTypes().Count == 0;
 
@@ -190,7 +184,7 @@ namespace JustStart
             return false;
         }
 
-        /// <summary>The gender fewer of the starting colonists generated so far have; random on a tie.</summary>
+        /// <summary>Random on a tie.</summary>
         private static Gender LessCommonStartingGender()
         {
             int male = 0, female = 0;
@@ -208,7 +202,7 @@ namespace JustStart
             return male < female ? Gender.Male : Gender.Female;
         }
 
-        /// <summary>An age in the range (up to its last year), weighted by the race's age curve where it has one.</summary>
+        /// <summary>Weighted by the race's age curve where it has one; up to the range's last year.</summary>
         private static float RandomAge(PawnKindDef kind, IntRange range)
         {
             float min = Math.Max(range.min, kind.minGenerationAge);

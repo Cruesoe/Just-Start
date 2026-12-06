@@ -4,7 +4,6 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>Applies the starting xenotype, age range and capability settings to starting colonists generated during a Just Start run.</summary>
     [HarmonyPatch(typeof(PawnGenerator), nameof(PawnGenerator.GeneratePawn), typeof(PawnGenerationRequest))]
     public static class Patch_PawnGenerator_GeneratePawn
     {

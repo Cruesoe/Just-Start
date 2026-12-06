@@ -7,10 +7,6 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>
-    /// The Just Start settings page: starting site and ideoligion on the left, colonists on the right. Every option is a
-    /// labelled row with its control in the right part of the column; options that need a DLC or another setting are greyed out.
-    /// </summary>
     public static class SettingsPage
     {
         private const float ColumnGap = 34f;
@@ -74,6 +70,10 @@ namespace JustStart
                 "JustStart_SettingsFeatureRiver", ref Settings.requireRiver,
                 "JustStart_SettingsFeatureCoast", ref Settings.requireCoast,
                 "JustStart_SettingsFeatureRoad", ref Settings.requireRoad);
+            bool odyssey = ModsConfig.OdysseyActive;
+            if (ButtonRow(listing, "JustStart_SettingsLandmarksLabel", LandmarkCount(Settings.avoidedLandmarks.Count, Settings.wantedLandmarks.Count),
+                odyssey ? "JustStart_SettingsLandmarksTooltip" : "JustStart_RequiresOdyssey", odyssey))
+                Find.WindowStack.Add(new Dialog_Landmarks(Settings));
 
             listing.Gap(GroupGap);
             Settings.minGrowingDays = SteppedSlider(listing, "JustStart_SettingsGrowingLabel", "JustStart_SettingsGrowingTooltip",
@@ -161,8 +161,6 @@ namespace JustStart
             listing.End();
             return height;
         }
-
-        // Rows
 
         private static void Heading(Listing_Standard listing, string label)
         {
@@ -268,8 +266,6 @@ namespace JustStart
             Settings.startingAgeRange = range;
         }
 
-        // Menus and dialogs
-
         private static void OpenIdeologyModeMenu()
         {
             var options = new List<FloatMenuOption>();
@@ -363,6 +359,7 @@ namespace JustStart
         private static readonly Dictionary<int, string> biomeCounts = new Dictionary<int, string>();
         private static readonly Dictionary<int, string> memeCounts = new Dictionary<int, string>();
         private static readonly Dictionary<int, string> traitCounts = new Dictionary<int, string>();
+        private static readonly Dictionary<(int, int), string> landmarkCounts = new Dictionary<(int, int), string>();
         private static readonly Dictionary<IdeologyMode, string> modeLabels = new Dictionary<IdeologyMode, string>();
         private static readonly Dictionary<GenderMix, string> genderLabels = new Dictionary<GenderMix, string>();
         private static string? extremeBiomeTooltip;
@@ -385,13 +382,15 @@ namespace JustStart
         private static string TraitCount(int count) =>
             Cached(traitCounts, count, c => c == 0 ? Tr("JustStart_ValueNone") : "JustStart_ValueTraits".Translate(c).Resolve());
 
+        private static string LandmarkCount(int avoided, int wanted) =>
+            Cached(landmarkCounts, (avoided, wanted), c => c.Item1 + c.Item2 == 0 ? Tr("JustStart_ValueNone") : "JustStart_ValueLandmarks".Translate(c.Item1, c.Item2).Resolve());
+
         private static string ModeLabel(IdeologyMode mode) =>
             Cached(modeLabels, mode, m => ("JustStart_IdeologyMode" + m).Translate().Resolve());
 
         private static string GenderLabel(GenderMix mix) =>
             Cached(genderLabels, mix, m => ("JustStart_Gender" + m).Translate().Resolve());
 
-        // Every loaded biome the game warns about when settling there, including other mods' biomes.
         private static string ExtremeBiomeTooltip =>
             extremeBiomeTooltip ??= "JustStart_SettingsExcludeExtremeTooltip".Translate(
                 DefDatabase<BiomeDef>.AllDefs.Where(TileSelector.IsExtreme).Select(b => b.LabelCap.Resolve()).ToLineList("  - ")).Resolve();
@@ -427,6 +426,7 @@ namespace JustStart
             biomeCounts.Clear();
             memeCounts.Clear();
             traitCounts.Clear();
+            landmarkCounts.Clear();
             modeLabels.Clear();
             genderLabels.Clear();
             extremeBiomeTooltip = null;

@@ -5,7 +5,6 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>Ideology-only. Generates the player's ideoligion through vanilla's IdeoGenerator for the chosen mode.</summary>
     public static class IdeologyGenerator
     {
         /// <summary>Mirrors Page_ChooseIdeoPreset.PostOpen, DoClassic and AssignIdeoToPlayer, which are skipped along with the page.</summary>
@@ -54,7 +53,7 @@ namespace JustStart
             }
         }
 
-        // Vanilla's preset page starts the player on a classic ideo of a random allowed culture.
+        // A classic ideoligion of a random allowed culture, as vanilla's preset page gives.
         private static Ideo GenerateClassicIdeo(FactionDef playerDef)
         {
             if (!DefDatabase<CultureDef>.AllDefs.Where(c => playerDef.allowedCultures.Contains(c)).TryRandomElement(out CultureDef culture))

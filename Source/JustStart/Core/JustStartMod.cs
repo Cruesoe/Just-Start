@@ -4,7 +4,6 @@ using Verse;
 
 namespace JustStart
 {
-    /// <summary>Mod entry point: Harmony init + settings window.</summary>
     public class JustStartMod : Mod
     {
         public static JustStartMod Instance = null!;
@@ -17,7 +16,7 @@ namespace JustStart
             Settings = GetSettings<JustStartSettings>();
 
             var harmony = new Harmony("cruesoe.juststart");
-            harmony.PatchAll();
+            harmony.PatchAll(typeof(JustStartMod).Assembly);
         }
 
         public override string SettingsCategory() => "Just Start";

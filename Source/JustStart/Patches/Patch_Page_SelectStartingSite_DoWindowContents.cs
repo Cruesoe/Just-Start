@@ -3,10 +3,7 @@ using RimWorld;
 
 namespace JustStart
 {
-    /// <summary>
-    /// Stops the hidden page writing the world selection over Just Start's chosen tile, and keeps the forced-map hook page
-    /// from drawing.
-    /// </summary>
+    /// <summary>Stops the hidden page writing the world selection over Just Start's tile, and keeps the forced-map hook page from drawing.</summary>
     [HarmonyPatch(typeof(Page_SelectStartingSite), "DoWindowContents")]
     public static class Patch_Page_SelectStartingSite_DoWindowContents
     {

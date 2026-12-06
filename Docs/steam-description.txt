@@ -5,7 +5,7 @@ You configure the game. Just Start deals you the hand.
 One of the hardest things in RimWorld is actually getting started. I spend ages picking the perfect colonists and agonizing over which tile to settle, so long that I barely get around to playing. Maybe you do too. Just Start fixes that. Set up your game the way you like (scenario, storyteller, difficulty, world settings), then press one button. You get a random starting site, a random ideoligion and whoever the game gives you as colonists, and you're straight into the game.
 
 [h2]Features[/h2]
-Instead of Generate, click [b]Just Start[/b], which sits just to its left.
+Instead of Generate, click [b]Just Start[/b], which sits just to its left (or just below it, with Worldbuilder's planet editor).
 [list]
 [*]Generates your world as usual.
 [*]Picks a random starting site, weighted by biome like the "Select random site" button.
@@ -24,6 +24,7 @@ Right-click the Just Start button, or use the mod settings menu. Every filter is
 [*][b]Exclude extreme biomes[/b]: never start in a biome the game warns you about when settling, such as ice sheet or extreme desert. The tooltip lists every biome this covers, including those from other mods.
 [*][b]Allowed terrain[/b]: flat, small hills, large hills and mountainous.
 [*][b]Required features[/b]: a river, a coast or a road.
+[*][b]Landmarks[/b] (Odyssey): landmarks the site must avoid, or one of which it should have. If no site has a wanted landmark, Just Start asks whether to start without one.
 [*][b]Growing period[/b]: the shortest outdoor growing period the site may have.
 [*][b]Average temperature[/b]: the range the site's average yearly temperature must fall in.
 [*][b]Hostile settlements[/b]: how far the site must be from any hostile faction's settlement.
@@ -49,3 +50,6 @@ Colonist filters apply to adult colonists. Children, babies and mutants a scenar
 
 [h2]Compatibility[/h2]
 Safe to add to an existing save. Just Start affects starting a new game.
+[list]
+[*][b]Worldbuilder[/b]: Just Start sits under Generate in the planet editor. On 1.7 it waits until the planet preview has finished generating.
+[/list]
